@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a33">
 <title>Gallery · Oxford Friends</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header>
@@ -15,19 +15,49 @@
 
   <main class="list-main">
     <section class="friends gallery">
-      <h2>Gallery: <span>3</span></h2>
-      <figure class="gcard">
-        <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
-        <img src="images/gallery/photo1.jpg" alt="Oxford Friends class photo 1" loading="lazy" data-full="images/gallery/photo1.jpg">
-      </figure>
-      <figure class="gcard">
-        <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
-        <img src="images/gallery/photo2.jpg" alt="Oxford Friends class photo 2" loading="lazy" data-full="images/gallery/photo2.jpg">
-      </figure>
-      <figure class="gcard">
-        <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
-        <img src="images/gallery/photo3.jpg" alt="Oxford Friends class photo 3" loading="lazy" data-full="images/gallery/photo3.jpg">
-      </figure>
+      <h2>Gallery</h2>
+      <div class="tabs">
+        <button class="tab active" data-t="school">School Group Photos <span>(3)</span></button>
+        <button class="tab" data-t="reunion">Reunion Photos <span>(8)</span></button>
+      </div>
+
+      <div class="pane active" id="p-school">
+        <figure class="gcard">
+          <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
+          <img src="images/gallery/photo1.jpg" alt="School group photo 1" loading="lazy">
+        </figure>
+        <figure class="gcard">
+          <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
+          <img src="images/gallery/photo2.jpg" alt="School group photo 2" loading="lazy">
+        </figure>
+        <figure class="gcard">
+          <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
+          <img src="images/gallery/photo3.jpg" alt="School group photo 3" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="pane" id="p-reunion">
+        <div class="albums" id="albums">
+          <button class="album" data-album="a2018">
+            <img src="images/reunion-2018/r1.jpg" alt="">
+            <div class="album-info"><b>2018</b><span>8 photos</span></div>
+          </button>
+        </div>
+        <div class="album-view" id="a2018">
+          <button class="back">← Back</button>
+          <h3>Reunion 2018</h3>
+          <div class="ggrid">
+          <img src="images/reunion-2018/r1.jpg" alt="Reunion 2018 photo 1" loading="lazy">
+          <img src="images/reunion-2018/r2.jpg" alt="Reunion 2018 photo 2" loading="lazy">
+          <img src="images/reunion-2018/r3.jpg" alt="Reunion 2018 photo 3" loading="lazy">
+          <img src="images/reunion-2018/r4.jpg" alt="Reunion 2018 photo 4" loading="lazy">
+          <img src="images/reunion-2018/r5.jpg" alt="Reunion 2018 photo 5" loading="lazy">
+          <img src="images/reunion-2018/r6.jpg" alt="Reunion 2018 photo 6" loading="lazy">
+          <img src="images/reunion-2018/r7.jpg" alt="Reunion 2018 photo 7" loading="lazy">
+          <img src="images/reunion-2018/r8.jpg" alt="Reunion 2018 photo 8" loading="lazy">
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -40,8 +70,19 @@
   </nav>
 <script>
 const lb=document.getElementById("lb"),li=lb.querySelector("img");
-document.querySelectorAll(".gcard img").forEach(im=>im.onclick=()=>{li.src=im.dataset.full;lb.classList.add("open")});
+document.querySelectorAll(".gcard img,.ggrid img").forEach(im=>im.onclick=()=>{li.src=im.src;lb.classList.add("open")});
 lb.onclick=()=>lb.classList.remove("open");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.t));
+});
+const albums=document.getElementById("albums");
+document.querySelectorAll(".album").forEach(a=>a.onclick=()=>{
+  albums.style.display="none";document.getElementById(a.dataset.album).classList.add("open");window.scrollTo(0,0);
+});
+document.querySelectorAll(".album-view .back").forEach(b=>b.onclick=()=>{
+  b.parentElement.classList.remove("open");albums.style.display="";
+});
 </script>
 </body>
 </html>
