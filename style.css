@@ -68,3 +68,13 @@ main.list-main{display:block;place-items:initial;padding:4px var(--pad) 120px;wi
   font-weight:800;font-size:13px;color:#fff;flex:none}
 .flist .nm{font-size:16px}
 @media (min-width:900px){ header{justify-content:flex-start} :root{--pad:32px}  }
+
+/* Gallery */
+.gcard{margin:0 0 26px}
+.gcard figcaption{font-size:14px;color:var(--muted);margin-bottom:8px}
+.gcard figcaption b{color:var(--text)}
+.gcard img{width:100%;display:block;border-radius:12px;cursor:zoom-in}
+@media (min-width:900px){ .gallery{max-width:900px} }
+.lb{position:fixed;inset:0;background:rgba(5,10,20,.95);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
