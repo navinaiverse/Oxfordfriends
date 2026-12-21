@@ -17,8 +17,11 @@
     <section class="friends">
       <h2>👥 Friends <span>(52)</span></h2>
 
-      <details class="acc off">
-      <summary>🔴 Not in Contact <span>(33)</span></summary>
+      <div class="tabs">
+        <button class="tab active" data-t="off">🔴 Not in Contact <span>(33)</span></button>
+        <button class="tab" data-t="on">🟢 In Contact <span>(19)</span></button>
+      </div>
+      <div class="pane active" id="p-off">
       <ol class="flist">
         <li><span class="num">1</span><span class="av" style="background:#c9a227">A</span><span class="nm">Anand</span></li>
         <li><span class="num">2</span><span class="av" style="background:#2ecc8f">A</span><span class="nm">Anandi</span></li>
@@ -54,10 +57,8 @@
         <li><span class="num">32</span><span class="av" style="background:#7c5cff">VM</span><span class="nm">Vijay M</span></li>
         <li><span class="num">33</span><span class="av" style="background:#ff7a59">V</span><span class="nm">Vikram</span></li>
       </ol>
-      </details>
-
-      <details class="acc on">
-      <summary>🟢 In Contact <span>(19)</span></summary>
+      </div>
+      <div class="pane" id="p-on">
       <ol class="flist">
         <li><span class="num">1</span><span class="av" style="background:#c9a227">A</span><span class="nm">Ahmed</span></li>
         <li><span class="num">2</span><span class="av" style="background:#2ecc8f">A</span><span class="nm">Anbarasan</span></li>
@@ -79,7 +80,7 @@
         <li><span class="num">18</span><span class="av" style="background:#7c5cff">VA</span><span class="nm">Vinod Anand</span></li>
         <li><span class="num">19</span><span class="av" style="background:#ff7a59">VK</span><span class="nm">Vinoth Kumar</span></li>
       </ol>
-      </details>
+      </div>
     </section>
   </main>
 
@@ -88,5 +89,11 @@
     <a href="gallery.html"><span class="ic">📸</span>Gallery</a>
     <a href="friends.html" class="active" aria-current="page"><span class="ic">👥</span>Friends</a>
   </nav>
+<script>
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.t));
+});
+</script>
 </body>
 </html>
