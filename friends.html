@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a33">
 <title>Friends · பள்ளி நண்பர்கள்</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header>
@@ -14,72 +14,14 @@
   </header>
 
   <main class="list-main">
-    <section class="friends">
-      <h2>Total Friends List: <span>51</span></h2>
-
+    <section class="friends" id="friends-root">
+      <h2>Total Friends List: <span id="total">…</span></h2>
       <div class="tabs">
-        <button class="tab active" data-t="off">🔴 Not in Contact <span>(32)</span></button>
-        <button class="tab" data-t="on">🟢 In Contact <span>(19)</span></button>
+        <button class="tab active" data-t="off">🔴 Not in Contact <span id="c-off"></span></button>
+        <button class="tab" data-t="on">🟢 In Contact <span id="c-on"></span></button>
       </div>
-      <div class="pane active" id="p-off">
-      <ol class="flist">
-        <li><span class="num">1</span><span class="av" style="background:#f0812f">A</span><span class="nm">Anand</span></li>
-        <li><span class="num">2</span><span class="av" style="background:#f0812f">A</span><span class="nm">Anandi</span></li>
-        <li><span class="num">3</span><span class="av" style="background:#f0812f">A</span><span class="nm">Anitha</span></li>
-        <li><span class="num">4</span><span class="av" style="background:#f0812f">A</span><span class="nm">Anu</span></li>
-        <li><span class="num">5</span><span class="av" style="background:#f0812f">A</span><span class="nm">Archana</span></li>
-        <li><span class="num">6</span><span class="av" style="background:#f0812f">A</span><span class="nm">Ashok</span></li>
-        <li><span class="num">7</span><span class="av" style="background:#3d6fd8">B</span><span class="nm">Baladharshini</span></li>
-        <li><span class="num">8</span><span class="av" style="background:#16a085">D</span><span class="nm">Deepa</span></li>
-        <li><span class="num">9</span><span class="av" style="background:#8e44ad">I</span><span class="nm">Indhira</span></li>
-        <li><span class="num">10</span><span class="av" style="background:#d4a017">KN</span><span class="nm">Kailash Nath Pawar</span></li>
-        <li><span class="num">11</span><span class="av" style="background:#d4a017">K</span><span class="nm">Karthikeyan</span></li>
-        <li><span class="num">12</span><span class="av" style="background:#d4a017">K</span><span class="nm">Kasthuri</span></li>
-        <li><span class="num">13</span><span class="av" style="background:#27ae60">M</span><span class="nm">Marimuthu</span></li>
-        <li><span class="num">14</span><span class="av" style="background:#27ae60">M</span><span class="nm">Mariyappan</span></li>
-        <li><span class="num">15</span><span class="av" style="background:#e84393">N</span><span class="nm">Nitya</span></li>
-        <li><span class="num">16</span><span class="av" style="background:#2980b9">PB</span><span class="nm">PP Balu</span></li>
-        <li><span class="num">17</span><span class="av" style="background:#d35400">R</span><span class="nm">Ramkumar</span></li>
-        <li><span class="num">18</span><span class="av" style="background:#d35400">R</span><span class="nm">Ravishankar</span></li>
-        <li><span class="num">19</span><span class="av" style="background:#6c5ce7">SB</span><span class="nm">Saira Banu</span></li>
-        <li><span class="num">20</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Sankari</span></li>
-        <li><span class="num">21</span><span class="av" style="background:#6c5ce7">SG</span><span class="nm">Sathish Gana</span></li>
-        <li><span class="num">22</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Shanti</span></li>
-        <li><span class="num">23</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Shobita</span></li>
-        <li><span class="num">24</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Shyamla</span></li>
-        <li><span class="num">25</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Soundarya</span></li>
-        <li><span class="num">26</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Sreeja</span></li>
-        <li><span class="num">27</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Sridevi</span></li>
-        <li><span class="num">28</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Srividya</span></li>
-        <li><span class="num">29</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Subhashini</span></li>
-        <li><span class="num">30</span><span class="av" style="background:#00a8a8">VB</span><span class="nm">Vijay Babu</span></li>
-        <li><span class="num">31</span><span class="av" style="background:#00a8a8">VM</span><span class="nm">Vijay M</span></li>
-        <li><span class="num">32</span><span class="av" style="background:#00a8a8">V</span><span class="nm">Vikram</span></li>
-      </ol>
-      </div>
-      <div class="pane" id="p-on">
-      <ol class="flist">
-        <li><span class="num">1</span><span class="av" style="background:#f0812f">A</span><span class="nm">Ahmed</span></li>
-        <li><span class="num">2</span><span class="av" style="background:#f0812f">A</span><span class="nm">Anbarasan</span></li>
-        <li><span class="num">3</span><span class="av" style="background:#f0812f">AK</span><span class="nm">Arun Karthik</span></li>
-        <li><span class="num">4</span><span class="av" style="background:#f0812f">AM</span><span class="nm">Arun M</span></li>
-        <li><span class="num">5</span><span class="av" style="background:#f0812f">A</span><span class="nm">Arunkumar</span></li>
-        <li><span class="num">6</span><span class="av" style="background:#3d6fd8">B</span><span class="nm">Bhagyalakshmi</span></li>
-        <li><span class="num">7</span><span class="av" style="background:#3d6fd8">B</span><span class="nm">Bhavani</span></li>
-        <li><span class="num">8</span><span class="av" style="background:#8e44ad">I</span><span class="nm">Inba</span></li>
-        <li><span class="num">9</span><span class="av" style="background:#c0392b">J</span><span class="nm">Jagadeesh</span></li>
-        <li><span class="num">10</span><span class="av" style="background:#c0392b">J</span><span class="nm">Johnson</span></li>
-        <li><span class="num">11</span><span class="av" style="background:#d4a017">K</span><span class="nm">Karuna</span></li>
-        <li><span class="num">12</span><span class="av" style="background:#e84393">N</span><span class="nm">Navinkumar</span></li>
-        <li><span class="num">13</span><span class="av" style="background:#2980b9">P</span><span class="nm">Poomari</span></li>
-        <li><span class="num">14</span><span class="av" style="background:#d35400">RS</span><span class="nm">Raja Suresh</span></li>
-        <li><span class="num">15</span><span class="av" style="background:#d35400">R</span><span class="nm">Rajesh</span></li>
-        <li><span class="num">16</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Sagar</span></li>
-        <li><span class="num">17</span><span class="av" style="background:#6c5ce7">S</span><span class="nm">Suresh</span></li>
-        <li><span class="num">18</span><span class="av" style="background:#00a8a8">VA</span><span class="nm">Vinod Anand</span></li>
-        <li><span class="num">19</span><span class="av" style="background:#00a8a8">VK</span><span class="nm">Vinoth Kumar</span></li>
-      </ol>
-      </div>
+      <div class="pane active" id="p-off"><ol class="flist" id="l-off"></ol></div>
+      <div class="pane" id="p-on"><ol class="flist" id="l-on"></ol></div>
     </section>
   </main>
 
@@ -87,11 +29,6 @@
     <a href="friends.html" class="active" aria-current="page"><span class="ic">👥</span>Friends</a>
     <a href="gallery.html"><span class="ic">📸</span>Gallery</a>
   </nav>
-<script>
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.t));
-});
-</script>
+  <script src="site.js?v=1"></script>
 </body>
 </html>

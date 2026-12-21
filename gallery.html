@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a33">
 <title>Gallery · பள்ளி நண்பர்கள்</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header>
@@ -14,44 +14,19 @@
   </header>
 
   <main class="list-main">
-    <section class="friends gallery">
+    <section class="friends gallery" id="gallery-root">
       <h2>Gallery</h2>
       <div class="tabs">
-        <button class="tab active" data-t="school">School Group Photos <span>(2)</span></button>
-        <button class="tab" data-t="reunion">Reunion Photos <span>(8)</span></button>
+        <button class="tab active" data-t="school">School Group Photos <span id="c-school"></span></button>
+        <button class="tab" data-t="reunion">Reunion Photos <span id="c-reunion"></span></button>
       </div>
-
-      <div class="pane active" id="p-school">
-        <figure class="gcard">
-          <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
-          <img src="images/gallery/photo1.jpg" alt="School group photo 1" loading="lazy">
-        </figure>
-        <figure class="gcard">
-          <figcaption>Photo Taken Year: <b>____</b> <span>(____ Standard)</span></figcaption>
-          <img src="images/gallery/photo2.jpg" alt="School group photo 2" loading="lazy">
-        </figure>
-      </div>
-
+      <div class="pane active" id="p-school"></div>
       <div class="pane" id="p-reunion">
-        <div class="albums" id="albums">
-          <button class="album" data-album="a2018">
-            <img src="images/reunion-2018/r1.jpg" alt="">
-            <div class="album-info"><b>2018</b><span>8 photos</span></div>
-          </button>
-        </div>
-        <div class="album-view" id="a2018">
+        <div class="albums" id="albums"></div>
+        <div class="album-view" id="album-view">
           <button class="back">← Back</button>
-          <h3>Reunion 2018</h3>
-          <div class="ggrid">
-          <img src="images/reunion-2018/r1.jpg" alt="Reunion 2018 photo 1" loading="lazy">
-          <img src="images/reunion-2018/r2.jpg" alt="Reunion 2018 photo 2" loading="lazy">
-          <img src="images/reunion-2018/r3.jpg" alt="Reunion 2018 photo 3" loading="lazy">
-          <img src="images/reunion-2018/r4.jpg" alt="Reunion 2018 photo 4" loading="lazy">
-          <img src="images/reunion-2018/r5.jpg" alt="Reunion 2018 photo 5" loading="lazy">
-          <img src="images/reunion-2018/r6.jpg" alt="Reunion 2018 photo 6" loading="lazy">
-          <img src="images/reunion-2018/r7.jpg" alt="Reunion 2018 photo 7" loading="lazy">
-          <img src="images/reunion-2018/r8.jpg" alt="Reunion 2018 photo 8" loading="lazy">
-          </div>
+          <h3 id="album-title"></h3>
+          <div class="ggrid" id="album-grid"></div>
         </div>
       </div>
     </section>
@@ -63,21 +38,6 @@
     <a href="friends.html"><span class="ic">👥</span>Friends</a>
     <a href="gallery.html" class="active" aria-current="page"><span class="ic">📸</span>Gallery</a>
   </nav>
-<script>
-const lb=document.getElementById("lb"),li=lb.querySelector("img");
-document.querySelectorAll(".gcard img,.ggrid img").forEach(im=>im.onclick=()=>{li.src=im.src;lb.classList.add("open")});
-lb.onclick=()=>lb.classList.remove("open");
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active",p.id==="p-"+b.dataset.t));
-});
-const albums=document.getElementById("albums");
-document.querySelectorAll(".album").forEach(a=>a.onclick=()=>{
-  albums.style.display="none";document.getElementById(a.dataset.album).classList.add("open");window.scrollTo(0,0);
-});
-document.querySelectorAll(".album-view .back").forEach(b=>b.onclick=()=>{
-  b.parentElement.classList.remove("open");albums.style.display="";
-});
-</script>
+  <script src="site.js?v=1"></script>
 </body>
 </html>

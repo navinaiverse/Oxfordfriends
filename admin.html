@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a33">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · பள்ளி நண்பர்கள்</title>
+<link rel="stylesheet" href="style.css?v=10">
+<style>
+  body{padding-bottom:110px}
+  .adm{padding:4px var(--pad) 40px;max-width:720px}
+  .adm h2{font-size:22px;margin:16px 0 6px}
+  .card{background:rgba(19,38,74,.75);border:1px solid #234078;border-radius:16px;padding:16px;margin:16px 0}
+  .card h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 small{color:var(--muted);font-weight:500;font-size:13px}
+  .muted{color:var(--muted)} .small{font-size:12.5px;line-height:1.5}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input[type=text],input[type=password],select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2a4a85;background:#0e1f3d;color:var(--text);font:inherit;font-size:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:10px;border:0;background:var(--accent);color:#0b1a33;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn.danger{background:transparent;color:#ff7676;border:1px solid #ff7676}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > input{flex:1}
+  .stats{display:flex;gap:12px}
+  .stats div{flex:1;background:#0e1f3d;border-radius:12px;padding:14px;text-align:center}
+  .stats b{display:block;font-size:30px;color:var(--accent)}
+  .stats span{font-size:12px;color:var(--muted)}
+  .seg{display:flex;border:1px solid #2a4a85;border-radius:10px;overflow:hidden;margin:12px 0 4px}
+  .seg button{flex:1;padding:10px 4px;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:#1c3566;color:var(--text)}
+  .frow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1c3566}
+  .frow .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+  .frow .nm{flex:1;font-size:15px;cursor:pointer}
+  .sw{position:relative;width:46px;height:26px;flex:none}
+  .sw input{opacity:0;width:0;height:0}
+  .sw i{position:absolute;inset:0;border-radius:999px;background:#5a2330;transition:.2s;cursor:pointer}
+  .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .sw input:checked + i{background:#1f8f63}
+  .sw input:checked + i::after{transform:translateX(20px)}
+  .x{background:none;border:0;color:#ff7676;font-size:13px;font-weight:700;cursor:pointer;padding:6px;white-space:nowrap}
+  .x.arm{background:#ff7676;color:#0b1a33;border-radius:8px}
+  .pcard{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1c3566}
+  .pcard img{width:110px;height:76px;object-fit:cover;border-radius:8px;flex:none}
+  .pcard .fields{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+  .pcard .fields label{margin:0}
+  .pcard .fields input{padding:8px 10px;font-size:14px}
+  .pcard .fields .x{grid-column:1/-1;justify-self:start;padding-left:0}
+  .album-ed{border-top:1px solid #1c3566;padding:14px 0}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .thumbs .t{position:relative}
+  .thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+  .thumbs button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-weight:800;cursor:pointer}
+  .thumbs button.arm{background:#ff7676;color:#0b1a33}
+  .filebtn{position:relative;overflow:hidden}
+  .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0e1f3d;border-top:1px solid #234078;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px}
+  .savebar.show{display:flex}
+  .savebar span{flex:1;font-size:13.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#1f8f63;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .toast.bad{background:#b33939}
+  .busy .btn,.busy .x,.busy .sw,.busy .thumbs button,.busy .filebtn{opacity:.5;pointer-events:none}
+  .back-link{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+  nav{display:none}
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#0b1a33"><circle cx="12" cy="7.2" r="3.2"/><path d="M5.6 19.5c0-3.6 2.9-6.2 6.4-6.2s6.4 2.6 6.4 6.2z"/><circle cx="5" cy="9.3" r="2.3" opacity=".75"/><path d="M.6 18.6c0-2.6 2-4.5 4.4-4.5 1 0 1.9.3 2.6.8-1.2 1.1-2 2.6-2.2 3.7z" opacity=".75"/><circle cx="19" cy="9.3" r="2.3" opacity=".75"/><path d="M23.4 18.6c0-2.6-2-4.5-4.4-4.5-1 0-1.9.3-2.6.8 1.2 1.1 2 2.6 2.2 3.7z" opacity=".75"/></svg></div>
+    <div><h1>பள்ளி நண்பர்கள்</h1><small>Admin</small></div>
+  </header>
+
+  <main class="adm" id="adm">
+    <a class="back-link" href="friends.html">← Back to site</a>
+
+    <!-- Login -->
+    <section class="card" id="login" hidden>
+      <h3>🔐 Connect to GitHub</h3>
+      <p class="muted small">Paste a fine-grained access token for the <b>Oxfordfriends</b> repository only, with <b>Contents: Read and write</b>. It stays only in this phone's browser and is sent only to GitHub.</p>
+      <label for="tk">Access token</label>
+      <div class="row"><input id="tk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..."><button class="btn" id="tk-go">Connect</button></div>
+    </section>
+
+    <div id="main" hidden>
+      <!-- Visitors -->
+      <section class="card">
+        <h3>📊 Visitors</h3>
+        <div class="stats">
+          <div><b id="v-people">…</b><span>People</span></div>
+          <div><b id="v-visits">…</b><span>Visits</span></div>
+        </div>
+        <p class="muted small" style="margin-top:10px">People = different phones/browsers that opened the site. Visits = times it was opened. This phone is not counted.</p>
+      </section>
+
+      <!-- Friends -->
+      <section class="card">
+        <h3>👥 Friends <small id="f-total"></small></h3>
+        <label for="f-name">Add a friend</label>
+        <div class="row"><input id="f-name" type="text" placeholder="Name"><button class="btn" id="f-add">Add</button></div>
+        <div class="seg" id="f-seg">
+          <button data-s="off" class="on">🔴 Not in Contact <span id="f-c-off"></span></button>
+          <button data-s="on">🟢 In Contact <span id="f-c-on"></span></button>
+        </div>
+        <p class="muted small">New friends go into the list you have open. Flip the switch to move someone to the other list. Tap a name to edit it.</p>
+        <div id="f-list"></div>
+      </section>
+
+      <!-- School photos -->
+      <section class="card">
+        <h3>🏫 School Group Photos <small id="s-count"></small></h3>
+        <div id="s-list"></div>
+        <div style="margin-top:12px"><span class="btn ghost filebtn">＋ Add photos<input type="file" id="s-add" accept="image/*" multiple></span></div>
+      </section>
+
+      <!-- Reunions -->
+      <section class="card">
+        <h3>🎉 Reunion Photos</h3>
+        <div id="r-list"></div>
+        <div class="row" style="margin-top:12px"><input id="r-year" type="text" inputmode="numeric" placeholder="Year, e.g. 2025"><button class="btn ghost" id="r-new">＋ New reunion</button></div>
+      </section>
+
+      <section class="card">
+        <h3>⚙️ This phone</h3>
+        <p class="muted small">Removing the token stops editing from this phone. Visits from this phone stay uncounted.</p>
+        <button class="btn danger" id="logout" style="margin-top:10px">Remove token from this phone</button>
+      </section>
+    </div>
+  </main>
+
+  <div class="savebar" id="savebar"><span id="save-msg">You have unsaved changes</span><button class="btn ghost" id="discard">Undo</button><button class="btn" id="save">Save</button></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="site.js?v=1"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

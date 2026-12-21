@@ -105,3 +105,6 @@ main.list-main{display:block;place-items:initial;padding:4px var(--pad) 120px;wi
 .carousel .dots i.on{background:var(--accent);width:20px;border-radius:4px}
 .welcome{font-size:24px;margin:22px 0 0}
 @media (min-width:900px){ .home .carousel{height:320px;max-width:900px} }
+.flist .empty,.empty{color:var(--muted);padding:12px 0;list-style:none}
+.nocover{aspect-ratio:4/3;display:grid;place-items:center;font-size:40px;background:var(--card)}
+.ggrid img,.gcard img{cursor:zoom-in}

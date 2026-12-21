@@ -1,0 +1,235 @@
+{
+ "friends": [
+  {
+   "name": "Ahmed",
+   "inContact": true
+  },
+  {
+   "name": "Anand",
+   "inContact": false
+  },
+  {
+   "name": "Anandi",
+   "inContact": false
+  },
+  {
+   "name": "Anbarasan",
+   "inContact": true
+  },
+  {
+   "name": "Anitha",
+   "inContact": false
+  },
+  {
+   "name": "Anu",
+   "inContact": false
+  },
+  {
+   "name": "Archana",
+   "inContact": false
+  },
+  {
+   "name": "Arun Karthik",
+   "inContact": true
+  },
+  {
+   "name": "Arun M",
+   "inContact": true
+  },
+  {
+   "name": "Arunkumar",
+   "inContact": true
+  },
+  {
+   "name": "Ashok",
+   "inContact": false
+  },
+  {
+   "name": "Baladharshini",
+   "inContact": false
+  },
+  {
+   "name": "Bhagyalakshmi",
+   "inContact": true
+  },
+  {
+   "name": "Bhavani",
+   "inContact": true
+  },
+  {
+   "name": "Deepa",
+   "inContact": false
+  },
+  {
+   "name": "Inba",
+   "inContact": true
+  },
+  {
+   "name": "Indhira",
+   "inContact": false
+  },
+  {
+   "name": "Jagadeesh",
+   "inContact": true
+  },
+  {
+   "name": "Johnson",
+   "inContact": true
+  },
+  {
+   "name": "Kailash Nath Pawar",
+   "inContact": false
+  },
+  {
+   "name": "Karthikeyan",
+   "inContact": false
+  },
+  {
+   "name": "Karuna",
+   "inContact": true
+  },
+  {
+   "name": "Kasthuri",
+   "inContact": false
+  },
+  {
+   "name": "Marimuthu",
+   "inContact": false
+  },
+  {
+   "name": "Mariyappan",
+   "inContact": false
+  },
+  {
+   "name": "Navinkumar",
+   "inContact": true
+  },
+  {
+   "name": "Nitya",
+   "inContact": false
+  },
+  {
+   "name": "Poomari",
+   "inContact": true
+  },
+  {
+   "name": "PP Balu",
+   "inContact": false
+  },
+  {
+   "name": "Raja Suresh",
+   "inContact": true
+  },
+  {
+   "name": "Rajesh",
+   "inContact": true
+  },
+  {
+   "name": "Ramkumar",
+   "inContact": false
+  },
+  {
+   "name": "Ravishankar",
+   "inContact": false
+  },
+  {
+   "name": "Sagar",
+   "inContact": true
+  },
+  {
+   "name": "Saira Banu",
+   "inContact": false
+  },
+  {
+   "name": "Sankari",
+   "inContact": false
+  },
+  {
+   "name": "Sathish Gana",
+   "inContact": false
+  },
+  {
+   "name": "Shanti",
+   "inContact": false
+  },
+  {
+   "name": "Shobita",
+   "inContact": false
+  },
+  {
+   "name": "Shyamla",
+   "inContact": false
+  },
+  {
+   "name": "Soundarya",
+   "inContact": false
+  },
+  {
+   "name": "Sreeja",
+   "inContact": false
+  },
+  {
+   "name": "Sridevi",
+   "inContact": false
+  },
+  {
+   "name": "Srividya",
+   "inContact": false
+  },
+  {
+   "name": "Subhashini",
+   "inContact": false
+  },
+  {
+   "name": "Suresh",
+   "inContact": true
+  },
+  {
+   "name": "Vijay Babu",
+   "inContact": false
+  },
+  {
+   "name": "Vijay M",
+   "inContact": false
+  },
+  {
+   "name": "Vikram",
+   "inContact": false
+  },
+  {
+   "name": "Vinod Anand",
+   "inContact": true
+  },
+  {
+   "name": "Vinoth Kumar",
+   "inContact": true
+  }
+ ],
+ "school": [
+  {
+   "img": "images/gallery/photo1.jpg",
+   "year": "",
+   "std": ""
+  },
+  {
+   "img": "images/gallery/photo2.jpg",
+   "year": "",
+   "std": ""
+  }
+ ],
+ "reunions": [
+  {
+   "year": "2018",
+   "photos": [
+    "images/reunion-2018/r1.jpg",
+    "images/reunion-2018/r2.jpg",
+    "images/reunion-2018/r3.jpg",
+    "images/reunion-2018/r4.jpg",
+    "images/reunion-2018/r5.jpg",
+    "images/reunion-2018/r6.jpg",
+    "images/reunion-2018/r7.jpg",
+    "images/reunion-2018/r8.jpg"
+   ]
+  }
+ ]
+}

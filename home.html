@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a33">
 <title>Home · பள்ளி நண்பர்கள்</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header>
@@ -39,5 +39,6 @@ let sx=null;c.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:
 c.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}sx=null});
 auto();})();
 </script>
+  <script src="site.js?v=1"></script>
 </body>
 </html>
