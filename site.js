@@ -9,6 +9,7 @@
   OF.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); };
   OF.byName = function (a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); };
   OF.load = function () { return fetch("data/site.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); }); };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- visitor counter (abacus.jasoncameron.dev: counts only, no personal data) ---------- */
