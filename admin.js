@@ -81,6 +81,13 @@
   }
   function slug(y) { return String(y).replace(/[^0-9A-Za-z-]/g, "") || "reunion"; }
 
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function dobLabel(dob, edit) {   // "YYYY-MM-DD" or "--MM-DD"
+    var m = /^(\d{4}|-)-(\d{2})-(\d{2})$/.exec(dob || ""); if (!m) return "";
+    if (edit) return m[3] + "-" + m[2] + (m[1] !== "-" ? "-" + m[1] : "");
+    return (+m[3]) + " " + MON[+m[2] - 1];
+  }
+
   /* ---------- render ---------- */
   function renderFriends() {
     var all = st.data.friends.slice().sort(OF.byName);
@@ -92,7 +99,7 @@
       var i = st.data.friends.indexOf(f);
       return '<div class="frow" data-i="' + i + '"><span class="av" style="background:' + OF.colorFor(f.name) + '">' + esc(OF.initials(f.name)) +
         '</span><span class="nm">' + esc(f.name) + '</span><label class="sw" title="In contact"><input type="checkbox"' + (f.inContact ? " checked" : "") +
-        '><i></i></label><button class="x">Remove</button></div>';
+        '><i></i></label><button class="bd" title="Birthday">' + (f.dob ? "🎂 " + dobLabel(f.dob) : "🎂 +") + '</button><button class="x">Remove</button></div>';
     }).join("") || '<p class="muted small" style="padding:10px 0">No one in this list.</p>';
     $("f-list").querySelectorAll(".frow").forEach(function (row) {
       var f = st.data.friends[+row.dataset.i];
@@ -101,6 +108,16 @@
         toast(f.name + " → " + (f.inContact ? "In Contact" : "Not in Contact"));
       };
       row.querySelector(".x").onclick = function () { var b = this; armed(b, "Tap again", function () { st.data.friends.splice(st.data.friends.indexOf(f), 1); renderFriends(); refreshBar(); }); };
+      row.querySelector(".bd").onclick = function () {
+        var cur = f.dob ? dobLabel(f.dob, true) : "";
+        var v = prompt("Birthday of " + f.name + "\nType DD-MM-YYYY, or DD-MM if the year is not known.\nLeave empty to remove.", cur);
+        if (v == null) return; v = v.trim();
+        if (!v) { delete f.dob; renderFriends(); refreshBar(); return; }
+        var m = /^(\d{1,2})[-\/. ](\d{1,2})(?:[-\/. ](\d{4}))?$/.exec(v);
+        if (!m || +m[2] < 1 || +m[2] > 12 || +m[1] < 1 || +m[1] > 31) { toast("Use DD-MM-YYYY, for example 04-12-1982", true); return; }
+        var dd = ("0" + m[1]).slice(-2), mm = ("0" + m[2]).slice(-2);
+        f.dob = (m[3] || "-") + "-" + mm + "-" + dd; renderFriends(); refreshBar();
+      };
       row.querySelector(".nm").onclick = function () {
         var n = prompt("Edit name", f.name); if (n == null) return; n = n.trim(); if (!n) return;
         f.name = n; renderFriends(); refreshBar();

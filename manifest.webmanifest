@@ -2,7 +2,7 @@
   "name": "பள்ளி நண்பர்கள்",
   "short_name": "பள்ளி நண்பர்கள்",
   "description": "Oxford school friends – friends list and photos",
-  "start_url": "./friends.html",
+  "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1a33",

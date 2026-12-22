@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1a33">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · பள்ளி நண்பர்கள்</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <style>
   body{padding-bottom:110px}
   .adm{padding:4px var(--pad) 40px;max-width:720px}
@@ -38,6 +38,7 @@
   .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
   .sw input:checked + i{background:#1f8f63}
   .sw input:checked + i::after{transform:translateX(20px)}
+  .bd{background:#0e1f3d;border:1px solid #2a4a85;color:var(--text);border-radius:8px;font:inherit;font-size:12px;padding:5px 7px;cursor:pointer;white-space:nowrap}
   .x{background:none;border:0;color:#ff7676;font-size:13px;font-weight:700;cursor:pointer;padding:6px;white-space:nowrap}
   .x.arm{background:#ff7676;color:#0b1a33;border-radius:8px}
   .pcard{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1c3566}
@@ -107,7 +108,7 @@
           <button data-s="off" class="on">🔴 Not in Contact <span id="f-c-off"></span></button>
           <button data-s="on">🟢 In Contact <span id="f-c-on"></span></button>
         </div>
-        <p class="muted small">New friends go into the list you have open. Flip the switch to move someone to the other list. Tap a name to edit it.</p>
+        <p class="muted small">New friends go into the list you have open. Flip the switch to move someone to the other list. Tap a name to edit it. Tap 🎂 to add a birthday.</p>
         <div id="f-list"></div>
       </section>
 
@@ -136,7 +137,7 @@
   <div class="savebar" id="savebar"><span id="save-msg">You have unsaved changes</span><button class="btn ghost" id="discard">Undo</button><button class="btn" id="save">Save</button></div>
   <div class="toast" id="toast"></div>
 
-  <script src="site.js?v=2"></script>
-  <script src="admin.js?v=1"></script>
+  <script src="site.js?v=3"></script>
+  <script src="admin.js?v=2"></script>
 </body>
 </html>

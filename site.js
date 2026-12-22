@@ -69,6 +69,25 @@
     tabs(fr);
   }).catch(function () { $("l-off").innerHTML = '<li class="empty">Could not load the list. Refresh the page.</li>'; tabs(fr); });
 
+  /* ---------- Upcoming birthdays (home) ---------- */
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  OF.nextBirthday = function (dob) {   // dob "YYYY-MM-DD" or "--MM-DD"
+    var m = /(\d{2})-(\d{2})$/.exec(dob || ""); if (!m) return null;
+    var mo = +m[1] - 1, da = +m[2], t = new Date(); t.setHours(0, 0, 0, 0);
+    var n = new Date(t.getFullYear(), mo, da); if (n < t) n = new Date(t.getFullYear() + 1, mo, da);
+    return { days: Math.round((n - t) / 864e5), label: da + " " + MON[mo] };
+  };
+  var br = $("bday-root");
+  if (br) OF.load().then(function (d) {
+    var list = (d.friends || []).filter(function (f) { return f.dob; }).map(function (f) { return { f: f, n: OF.nextBirthday(f.dob) }; })
+      .filter(function (x) { return x.n; }).sort(function (a, b) { return a.n.days - b.n.days || OF.byName(a.f, b.f); });
+    $("bday-list").innerHTML = list.map(function (x) {
+      var d = x.n.days, left = d === 0 ? "🎉 Today!" : d === 1 ? "Tomorrow" : "in " + d + " days";
+      return '<li' + (d === 0 ? ' class="today"' : "") + '><span class="av" style="background:' + OF.colorFor(x.f.name) + '">' + OF.esc(OF.initials(x.f.name)) +
+        '</span><span class="who"><b>' + OF.esc(x.f.name) + "</b><span>" + x.n.label + '</span></span><span class="left">' + left + "</span></li>";
+    }).join("") || '<li class="empty">No birthdays added yet.</li>';
+  }).catch(function () { $("bday-list").innerHTML = '<li class="empty">Could not load birthdays. Refresh the page.</li>'; });
+
   /* ---------- Gallery page ---------- */
   var gr = $("gallery-root");
   if (gr) OF.load().then(function (d) {
