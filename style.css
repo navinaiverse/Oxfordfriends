@@ -132,7 +132,7 @@ nav a.active::before{content:"";position:absolute;top:0;left:50%;transform:trans
 nav a.nav-home{opacity:1;padding-top:0}
 nav a.nav-home .ic{width:58px;height:58px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;font-size:28px;
   background:#1c3566;border:3px solid #0e1f3d;box-shadow:0 4px 14px rgba(0,0,0,.4);filter:none}
-nav a.nav-home.active .ic{background:linear-gradient(135deg,var(--accent),#f1d77a);transform:none}
+nav a.nav-home.active .ic{background:#1c3566;border-color:var(--accent);transform:none}
 nav a.nav-home.active::before{display:none}
 nav a.nav-home:not(.active){color:var(--muted)}
 @media (min-width:900px){
